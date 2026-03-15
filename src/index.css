@@ -1,0 +1,283 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 导入中文字体 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* 国风深色主题 - 墨黑鎏金 */
+    --background: 0 0% 4%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 43 74% 52%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 63%;
+    --accent: 43 74% 52%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 9 58% 53%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 43 50% 25%;
+    --input: 0 0% 15%;
+    --ring: 43 74% 52%;
+    --radius: 0.75rem;
+    
+    /* 自定义颜色变量 */
+    --ink-black: #0a0a0a;
+    --deep-ink: #141414;
+    --charcoal: #1a1a1a;
+    --gold: #d4af37;
+    --gold-light: #e8d5a3;
+    --gold-dark: #c9a227;
+    --cinnabar: #c45c48;
+    --indigo: #4a6fa5;
+    --bamboo: #5a8a6e;
+    --frost: #f5f5f5;
+    --silver: #e0e0e0;
+    --gray: #a0a0a0;
+    --dark-gray: #666666;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+    background-color: var(--ink-black);
+    min-height: 100vh;
+  }
+  
+  /* 自定义滚动条 */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--deep-ink);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gold-dark);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--gold);
+  }
+}
+
+@layer components {
+  /* 鎏金渐变文字 */
+  .text-gold-gradient {
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* 鎏金渐变背景 */
+  .bg-gold-gradient {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  }
+  
+  /* 墨韵渐变背景 */
+  .bg-ink-gradient {
+    background: linear-gradient(180deg, var(--ink-black), var(--deep-ink));
+  }
+  
+  /* 光晕效果 */
+  .glow-gold {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+  }
+  
+  /* 卡片样式 */
+  .card-chinese {
+    @apply rounded-2xl border p-6;
+    background-color: var(--deep-ink);
+    border-color: rgba(212, 175, 55, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+  
+  .card-chinese:hover {
+    border-color: rgba(212, 175, 55, 0.4);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+  }
+  
+  /* 按钮样式 */
+  .btn-gold {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--ink-black);
+    box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  }
+  
+  .btn-gold:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 6px 30px rgba(212, 175, 55, 0.4);
+    transform: translateY(-1px);
+  }
+  
+  .btn-outline-gold {
+    @apply px-6 py-3 rounded-xl font-medium transition-all duration-300 border;
+    background: transparent;
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  
+  .btn-outline-gold:hover {
+    background: rgba(212, 175, 55, 0.1);
+  }
+  
+  /* 输入框样式 */
+  .input-chinese {
+    @apply px-4 py-3 rounded-xl transition-all duration-300;
+    background-color: var(--charcoal);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--frost);
+  }
+  
+  .input-chinese:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.2);
+  }
+  
+  .input-chinese::placeholder {
+    color: var(--gray);
+  }
+  
+  /* 标签样式 */
+  .tag-gold {
+    @apply px-3 py-1 rounded-full text-sm;
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--gold);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+  }
+  
+  /* 分隔线 */
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  
+  /* 动画效果 */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes pulse-gold {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  .animate-pulse-gold {
+    animation: pulse-gold 2s infinite;
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* 打字机光标 */
+  .typing-cursor::after {
+    content: '|';
+    animation: blink 1s infinite;
+    color: var(--gold);
+  }
+  
+  @keyframes blink {
+    0%, 50% {
+      opacity: 1;
+    }
+    51%, 100% {
+      opacity: 0;
+    }
+  }
+  
+  /* 水墨纹理背景 */
+  .bg-ink-texture {
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.03) 0%, transparent 50%);
+  }
+  
+  /* 响应式字体 */
+  .text-responsive-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold;
+  }
+  
+  .text-responsive-subtitle {
+    @apply text-lg md:text-xl lg:text-2xl;
+  }
+  
+  .text-responsive-body {
+    @apply text-base md:text-lg;
+  }
+}
+
+@layer utilities {
+  /* 文字截断 */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  /* 安全区域 */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+  
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+}
